@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloomPath AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="sparkles">✦　✧　✦　✧　✦</div>
+
+<main class="slider">
+
+    <!-- PAGE 1 -->
+    <section class="screen active" id="home">
+
+        <div class="hero">
+
+            <div class="flower">❀</div>
+
+            <div class="welcome">A LITTLE WORLD OF DREAMS</div>
+
+            <h1>Welcome to Your<br>Dreamy World</h1>
+
+            <div class="divider">♡</div>
+
+            <p class="quote">
+                "Your future begins with the question you ask today."
+            </p>
+
+            <button class="explore" onclick="goTo(1)">
+                Explore My World →
+            </button>
+
+            <p class="footer">MADE WITH LOVE & DREAMS</p>
+
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" disabled>← Back</button>
+            <button class="nav-btn" onclick="goTo(1)">Forward →</button>
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 2 -->
+    <section class="screen" id="next">
+
+        <div class="transition-card">
+
+            <div class="flower">✿</div>
+
+            <h2>There is more to discover...</h2>
+
+            <p>A new beautiful thought awaits you.</p>
+
+            <button class="explore" onclick="goTo(2)">
+                Discover More →
+            </button>
+
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="goTo(0)">← Back</button>
+            <button class="nav-btn" onclick="goTo(2)">Forward →</button>
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 3 -->
+    <section class="screen" id="second">
+
+        <div class="hero">
+
+            <div class="flower">❀</div>
+
+            <div class="welcome">A NEW JOURNEY BEGINS</div>
+
+            <div class="divider">♡</div>
+
+            <p class="quote">
+                "Every great destination begins with one small question."
+            </p>
+
+            <button class="explore" onclick="goTo(3)">
+                Continue Your Journey →
+            </button>
+
+            <p class="footer">EVERY JOURNEY STARTS WITH A DREAM</p>
+
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="goTo(1)">← Back</button>
+            <button class="nav-btn" onclick="goTo(3)">Forward →</button>
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 4: NICKNAME -->
+    <section class="screen" id="nickname">
+
+        <div class="nickname-card">
+
+            <div class="flower">✿</div>
+
+            <div class="welcome">BLOOM PATH AI</div>
+
+            <h2>What should I call you? ♡</h2>
+
+            <p class="nickname-subtitle">
+                Enter your nickname to begin your beautiful journey.
+            </p>
+
+            <input
+                type="text"
+                id="nicknameInput"
+                placeholder="Enter your nickname"
+                maxlength="30"
+            >
+
+            <button class="explore nickname-button" onclick="startChat()">
+                Enter My World ♡
+            </button>
+
+            <p class="login-footer">
+                Made with love, just for you ✿
+            </p>
+
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="goTo(2)">← Back</button>
+            <button class="nav-btn" disabled>Forward →</button>
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 5: AI DASHBOARD -->
+    <section class="screen" id="chatPage">
+
+        <div class="dashboard">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar" id="sidebar">
+
+                <div class="sidebar-brand">
+                    <span>❀</span>
+                    <h2>BloomPath AI</h2>
+                </div>
+
+                <button class="new-chat-btn" onclick="startNewChat()">
+                    <span>＋</span> New Chat
+                </button>
+
+                <div class="history-heading">
+                    YOUR CONVERSATIONS
+                </div>
+
+                <div class="chat-history" id="chatHistory">
+                    <p class="empty-history">
+                        Your chats will appear here.
+                    </p>
+                </div>
+
+                <div class="sidebar-bottom">
+
+                    <button class="sidebar-setting" onclick="openSettings()">
+                        ⚙ Settings
+                    </button>
+
+                    <button class="sidebar-home" onclick="goTo(0)">
+                        ← Back to Home
+                    </button>
+
+                </div>
+
+            </aside>
+
+
+            <!-- MAIN CHAT AREA -->
+            <div class="chat-main">
+
+                <header class="chat-header">
+
+                    <div class="header-brand">
+
+                        <div class="chat-flower">❀</div>
+
+                        <div>
+                            <h2>BloomPath AI</h2>
+                            <p id="userGreeting">Your dreamy AI companion</p>
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="mobile-menu-btn"
+                        onclick="toggleSidebar()"
+                        aria-label="Open menu"
+                    >
+                        ☰
+                    </button>
+
+                </header>
+
+
+                <!-- WELCOME SECTION -->
+                <div class="chat-welcome" id="chatWelcome">
+
+                    <div class="welcome-flower">✿</div>
+
+                    <p class="welcome">
+                        WELCOME TO BLOOMPATH AI
+                    </p>
+
+                    <h1>
+                        Your Space to<br>Learn, Create & Explore
+                    </h1>
+
+                    <p class="welcome-description">
+                        BloomPath AI is your personal AI companion,
+                        designed to help you find answers, understand
+                        new ideas, solve problems, create content, and
+                        explore your curiosity.
+                    </p>
+
+                    <p class="welcome-description">
+                        Ask questions, share files, or simply start
+                        a conversation. Your journey begins here. ♡
+                    </p>
+
+                </div>
+
+
+                <!-- CHAT MESSAGES -->
+                <div class="chat-messages" id="chatMessages"></div>
+
+
+                <!-- CHAT INPUT -->
+                <div class="chat-bottom">
+
+                    <div class="chat-input-area">
+
+                        <div class="attachment-toolbar">
+
+                            <button
+                                type="button"
+                                class="tool-btn"
+                                title="Upload document"
+                                onclick="triggerFileUpload('document')"
+                            >📄</button>
+
+                            <button
+                                type="button"
+                                class="tool-btn"
+                                title="Upload file"
+                                onclick="triggerFileUpload('file')"
+                            >📎</button>
+
+                            <button
+                                type="button"
+                                class="tool-btn"
+                                title="Upload image"
+                                onclick="triggerFileUpload('image')"
+                            >🖼️</button>
+
+                            <button
+                                type="button"
+                                class="tool-btn"
+                                title="Voice typing"
+                                onclick="toggleVoiceInput()"
+                            >🎤</button>
+
+                            <button
+                                type="button"
+                                class="tool-btn"
+                                title="Emojis"
+                                onclick="toggleEmojiPanel()"
+                            >😊</button>
+
+                            <button
+                                type="button"
+                                class="tool-btn"
+                                title="Share link"
+                                onclick="addLink()"
+                            >🔗</button>
+
+                        </div>
+
+
+                        <div class="input-row">
+
+                            <input
+                                type="text"
+                                id="chatInput"
+                                placeholder="Ask BloomPath AI anything..."
+                                autocomplete="off"
+                            >
+
+                            <button id="sendButton" onclick="sendMessage()">
+                                Send →
+                            </button>
+
+                        </div>
+
+
+                        <!-- FILE INPUTS -->
+                        <input
+                            type="file"
+                            id="documentInput"
+                            accept=".pdf,.doc,.docx,.txt,.ppt,.pptx,.xls,.xlsx"
+                            hidden
+                            onchange="handleFileUpload(this)"
+                        >
+
+                        <input
+                            type="file"
+                            id="generalFileInput"
+                            hidden
+                            onchange="handleFileUpload(this)"
+                        >
+
+                        <input
+                            type="file"
+                            id="imageInput"
+                            accept="image/*"
+                            hidden
+                            onchange="handleFileUpload(this)"
+                        >
+
+
+                        <!-- EMOJI PANEL -->
+                        <div class="emoji-panel" id="emojiPanel">
+
+                            <button onclick="insertEmoji('😊')">😊</button>
+                            <button onclick="insertEmoji('😂')">😂</button>
+                            <button onclick="insertEmoji('🥰')">🥰</button>
+                            <button onclick="insertEmoji('😍')">😍</button>
+                            <button onclick="insertEmoji('😭')">😭</button>
+                            <button onclick="insertEmoji('😢')">😢</button>
+                            <button onclick="insertEmoji('😎')">😎</button>
+                            <button onclick="insertEmoji('🤔')">🤔</button>
+                            <button onclick="insertEmoji('❤️')">❤️</button>
+                            <button onclick="insertEmoji('✨')">✨</button>
+                            <button onclick="insertEmoji('🌸')">🌸</button>
+                            <button onclick="insertEmoji('🌷')">🌷</button>
+                            <button onclick="insertEmoji('🎉')">🎉</button>
+                            <button onclick="insertEmoji('👍')">👍</button>
+                            <button onclick="insertEmoji('🙏')">🙏</button>
+                            <button onclick="insertEmoji('💜')">💜</button>
+
+                        </div>
+
+                    </div>
+
+                    <p class="chat-footer">
+                        BLOOMPATH AI · A LITTLE SPACE FOR BIG QUESTIONS ✿
+                    </p>
+
+                </div>
+
+
+                <!-- SETTINGS PANEL -->
+                <div class="settings-panel" id="settingsPanel">
+
+                    <div class="settings-header">
+
+                        <h2>Settings</h2>
+
+                        <button onclick="closeSettings()">✕</button>
+
+                    </div>
+
+                    <div class="settings-content">
+
+                        <h3>Chat History</h3>
+
+                        <p>
+                            View your previous conversations and clear
+                            the chats you no longer need.
+                        </p>
+
+                        <div id="settingsHistory"></div>
+
+                        <button
+                            class="clear-history-btn"
+                            onclick="clearAllHistory()"
+                        >
+                            Clear All Chat History
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
